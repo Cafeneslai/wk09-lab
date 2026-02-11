@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Weather App</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <!-- JS Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <h1>Weather App</h1>
+        <div class="header-controls">
+          <button id="unitToggle" class="icon-btn" title="เปลี่ยนหน่วยอุณหภูมิ">
+            °C
+          </button>
+          <button id="themeToggle" class="icon-btn" title="เปลี่ยนโหมดสี">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="notifyBtn" class="icon-btn" title="เปิดการแจังเตือน">
+            <i class="fas fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Alert Banner -->
+      <div id="alertBanner" class="alert-banner" style="display: none"></div>
+
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-box">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="ค้นหาเมือง (เช่น Bangkok, Tokyo)..."
+            autocomplete="off"
+          />
+          <button id="searchBtn"><i class="fas fa-search"></i> ค้นหา</button>
+        </div>
+
+        <div
+          class="favorites-section"
+          id="favoritesSection"
+          style="display: none"
+        >
+          <div class="section-label">
+            <i class="fas fa-heart"></i> เมืองที่ชื่นชอบ
+          </div>
+          <div id="favoriteCities" class="city-chips"></div>
+        </div>
+
+        <div class="recent-section">
+          <div class="section-label">
+            <i class="fas fa-history"></i> ค้นหาล่าสุด
+          </div>
+          <div id="recentCities" class="city-chips"></div>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div id="errorMsg" class="error"></div>
+
+      <!-- Loading State -->
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>กำลังดึงข้อมูล...</p>
+      </div>
+
+      <!-- Weather Display -->
+      <div id="weatherContainer" class="weather-container">
+        <div class="weather-header">
+          <div class="header-top">
+            <div class="city-name" id="cityName">--</div>
+            <button id="favBtn" class="fav-btn" title="เพิ่มในรายการโปรด">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div class="update-time" id="updateTime">--</div>
+        </div>
+
+        <div class="temperature-section">
+          <div class="weather-icon-large" id="weatherIcon"></div>
+          <div class="weather-description" id="description">--</div>
+          <div class="temperature" id="temperature">--</div>
+          <div class="unit-label" id="unitLabel">°C</div>
+          <div class="feels-like" id="feelsLike">--</div>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-card">
+            <div class="detail-icon"><i class="fas fa-tint"></i></div>
+            <div class="detail-info">
+              <div class="detail-label">ความชื้น</div>
+              <div class="detail-value" id="humidity">--%</div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-icon"><i class="fas fa-wind"></i></div>
+            <div class="detail-info">
+              <div class="detail-label">ความเร็วลม</div>
+              <div class="detail-value" id="windSpeed">--</div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-icon">
+              <i class="fas fa-compress-arrows-alt"></i>
+            </div>
+            <div class="detail-info">
+              <div class="detail-label">ความกดอากาศ</div>
+              <div class="detail-value" id="pressure">--</div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-icon"><i class="fas fa-eye"></i></div>
+            <div class="detail-info">
+              <div class="detail-label">ระยะมองเห็น</div>
+              <div class="detail-value" id="visibility">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Temperature Chart -->
+        <div class="chart-container">
+          <h3><i class="fas fa-chart-line"></i> อุณหภูมิ 24 ชม. ข้างหน้า</h3>
+          <div class="chart-canvas-wrapper">
+            <canvas id="tempChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-wrapper">
+          <h3><i class="fas fa-map-marker-alt"></i> แผนที่</h3>
+          <div id="mapContainer" class="map-container"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon"><i class="fas fa-cloud-sun"></i></div>
+        <div class="empty-text">ค้นหาเมืองเพื่อดูสภาพอากาศ</div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

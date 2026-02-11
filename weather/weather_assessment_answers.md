@@ -5,7 +5,7 @@
 **คำถาม 1.1 Fetch API คืออะไร ความแตกต่างระหว่าง Fetch API และ XMLHttpRequest คืออะไร**
 
 - **Fetch API**: เป็น Modern Interface ของ JavaScript ในการส่ง Network Request แบบ Promise-based ทำให้โค้ดอ่านง่ายและจัดการง่ายกว่า
-- **XMLHttpRequest (XHR)**: เป็นวิธีดั้งเดิม (Older way) ในการส่ง Request ซึ่งใช้ Callbacks และ Event Handlers ทำให้โค้ดซับซ้อนและเกิด Callback Hell ได้ง่าย
+- **XMLHttpRequest (XHR)**: เป็นวิธีดั้งเดิมในการส่ง Request ซึ่งใช้ Callbacks และ Event Handlers ทำให้โค้ดซับซ้อนและเกิด Callback Hell ได้ง่าย
 
 **คำถาม 1.2 โค้ดนี้ทำอะไร อธิบายการทำงานแต่ละขั้นตอน**
 
